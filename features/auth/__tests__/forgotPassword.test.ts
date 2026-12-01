@@ -14,6 +14,8 @@ function jsonResponse(body: unknown, init: { ok?: boolean; status?: number } = {
   return {
     ok: init.ok ?? true,
     status: init.status ?? 200,
+    // O http.ts lê headers (desafio do Cloudflare, content-type).
+    headers: new Headers({ 'content-type': 'application/json' }),
     text: async () => JSON.stringify(body),
   } as Response;
 }

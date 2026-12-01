@@ -27,7 +27,7 @@ class FakeWebSocket {
 beforeEach(() => {
   jest.useFakeTimers();
   sockets.length = 0;
-  (global as any).WebSocket = FakeWebSocket;
+  (globalThis as any).WebSocket = FakeWebSocket;
 });
 
 afterEach(() => {
